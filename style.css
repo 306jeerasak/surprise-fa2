@@ -1,0 +1,60 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #fafafa;
+  margin: 0;
+  color: #333;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.place {
+  margin-bottom: 60px;
+}
+
+.gallery {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.gallery img {
+  width: 45%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.place p {
+  margin-top: 15px;
+  font-size: 1.05rem;
+}
+
+.music-box {
+  margin-top: 50px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 40px;
+  text-decoration: none;
+  color: #555;
+}

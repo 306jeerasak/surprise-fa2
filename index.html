@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ถึงฟ้า 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Prompt', sans-serif;
+        background: #fafafa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+    }
+
+    .envelope {
+        background: white;
+        max-width: 380px;
+        width: 90%;
+        padding: 26px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        text-align: center;
+        animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+        width: 75%;
+        max-height: 220px;
+        object-fit: cover;
+        border-radius: 14px;
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin: 6px 0 10px;
+    }
+
+    .time {
+        font-size: 15px;
+        color: #777;
+    }
+
+    .counter {
+        font-size: 20px;
+        font-weight: bold;
+        color: #e91e63;
+        margin: 6px 0 14px;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-top: 14px;
+    }
+
+    button, a.btn {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 11px 22px;
+        border-radius: 30px;
+        border: none;
+        background: #e91e63;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    a.btn.secondary {
+        background: #555;
+        margin-left: 6px;
+    }
+
+    iframe {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="envelope">
+
+    <!-- รูปคู่ -->
+    <img src="couple.jpg" alt="รูปของเรา">
+
+    <h1>ถึงฟ้า 🤍</h1>
+
+    <div class="time">เราคบกันมาแล้ว</div>
+    <div class="counter" id="timeTogether">0 วัน</div>
+
+    <p>
+        ตั้งแต่ที่เค้ารู้จักกับฟ้า  
+        ชีวิตธรรมดาของเค้า  
+        ก็มีรอยยิ้มมากขึ้นทุกวัน  
+        <br><br>
+        ขอบคุณที่เข้ามาเป็นความสบายใจ  
+        เป็นเสียงหัวเราะ  
+        และเป็นคนที่เค้าอยากอยู่ข้างๆ ในทุกๆ วัน  
+        <br><br>
+        ต่อจากนี้ไม่รู้ว่าเส้นทางจะยาวแค่ไหน  
+        แต่เค้าอยากจับมือฟ้า  
+        เดินไปด้วยกันให้นานที่สุด 🤍
+    </p>
+
+    <button onclick="playMusic()">💖 เปิดเพลงของเรา</button>
+    <a href="memories.html" class="btn secondary">📸 ความทรงจำของเรา</a>
+
+    <!-- เพลง Yours Ever - COCKTAIL -->
+    <iframe id="music"
+        src="https://www.youtube.com/watch?v=o0U6OLenJyw&list=RDo0U6OLenJyw&start_radio=1"
+        allow="autoplay">
+    </iframe>
+
+</div>
+
+<script>
+    // วันที่เริ่มคบ 20/12/2025
+    const startDate = new Date(2025, 11, 20, 0, 0, 0);
+
+    function updateTime() {
+        const now = new Date();
+        let diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+
+        const minutes = Math.floor(diff / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("timeTogether").textContent =
+            `${days} วัน ${hours} ชม. ${minutes} นาที ${seconds} วิ`;
+    }
+
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    function playMusic() {
+        document.getElementById("music").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
